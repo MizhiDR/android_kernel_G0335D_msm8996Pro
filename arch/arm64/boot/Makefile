@@ -32,7 +32,16 @@ $(obj)/Image: vmlinux FORCE
 $(obj)/Image.gz: $(obj)/Image FORCE
 	$(call if_changed,gzip)
 
+# G0335D: the DTBs compiled from dts/qcom carry no
+# qcom,mdss_dsi_ft8716_8080p_video node, so the kernel falls back to the dual
+# Sharp 2560x1600 panel and the display comes up garbled (DSI BTA errors).
+# Use the stock 7.1.2 DTB taken from the device boot.img instead.
+G0335D_STOCK_DTB := $(srctree)/extracted/stock_7.1.2_msm8996pro-v1.1-pmi8996-mtp.dtb
+ifneq ($(wildcard $(G0335D_STOCK_DTB)),)
+$(obj)/Image.gz-dtb: $(obj)/Image.gz $(G0335D_STOCK_DTB) FORCE
+else
 $(obj)/Image.gz-dtb: $(obj)/Image.gz $(DTB_OBJS) FORCE
+endif
 	$(call if_changed,cat)
 
 install: $(obj)/Image
