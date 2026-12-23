@@ -1,0 +1,9 @@
+#
+# Fingerprint driver configuration (GREE_GOODIX_FP, dbg55)
+#
+menuconfig INPUT_FINGERPRINT
+	bool "Fingerprints"
+	help
+	  Say Y here, and a list of supported fingerprints will be displayed.
+
+source "drivers/input/fingerprint/goodix/Kconfig"
