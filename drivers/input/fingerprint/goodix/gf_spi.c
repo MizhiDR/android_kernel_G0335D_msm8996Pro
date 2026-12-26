@@ -749,6 +749,12 @@ static int gf_probe(struct platform_device *pdev)
 #endif
 		if (!ret) {
 			enable_irq_wake(gf_dev->irq);
+			/* request_threaded_irq 已使能中断(深度0)；irq_enabled 初值
+			 * 是0，不先置1的话 gf_disable_irq 只打日志不真正关中断，
+			 * 之后 gf_open -> gf_enable_irq 时 enable_irq 计数不平衡
+			 * (Unbalanced enable for IRQ)。这里补上标志让 probe 后
+			 * 中断真正关闭，open 时的一次 enable_irq 与其配平。 */
+			gf_dev->irq_enabled = 1;
 			gf_disable_irq(gf_dev);
 			pr_warn("gf: GREE_GOODIX_FP dbg59: irq=%d type=BOTH "
 				"gpio=%d flags=0x%x pinctrl=%s\n",
