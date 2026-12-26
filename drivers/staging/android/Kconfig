@@ -92,6 +92,14 @@ config ANDROID_TIMED_GPIO
 	depends on GPIOLIB && ANDROID_TIMED_OUTPUT
 	default n
 
+config LDO_MOTOR_G0335D
+	bool "G0335D GPIO LDO motor vibrator driver"
+	depends on GPIOLIB && ANDROID_TIMED_OUTPUT
+	default n
+	help
+	  Registers a timed_output vibrator backed by GPIO 119
+	  (ldo_motorEnable) on G0335D.
+
 config ANDROID_LOW_MEMORY_KILLER
 	bool "Android Low Memory Killer"
 	---help---
